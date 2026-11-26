@@ -1,5 +1,5 @@
 # University Room Booking System Assignment
-This is a console application that was built in C# which was scenario 3 named a university room booking system. 
+This is a console application built in C# which was scenario 3 named a university room booking system. 
 
 ##  Purpose of the Application
 The purpose of this application is to allow the university staff to manage booking rooms for classes and other sessions. It has three types of rooms (ClassRoom, ComputerLab and LectureTheatre).

@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 
 namespace UniversityRoomBookingSystem
 {
-    internal class Booking
+    public class Booking
     {
+    public int StudentCount { get; set; }
+
+
     }
 }
