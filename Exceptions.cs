@@ -16,7 +16,7 @@ namespace UniversityRoomBookingSystem
     }
 
     /// <summary>
-    /// Used in MakeBooking when IsSuitable() returns false because there are not enough  seats, PC or equipment available. 
+    /// Used in MakeBooking when IsSuitable() returns false because there are not enough seats, PC or equipment available. 
     /// </summary>
     public class RoomUnavailableException : Exception
     {
