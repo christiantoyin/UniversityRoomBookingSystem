@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,30 @@ using System.Threading.Tasks;
 
 namespace UniversityRoomBookingSystem
 {
-    internal class LoggerFile
-    {
+    /// <summary>
+    /// Ensures only one logger instance exists and writes log entries to the console and a text file.
+    /// </summary>
+    public class LoggerFile
+        {
+            private static LoggerFile instance;
+            private static string logFile = "Logs.txt";
+
+            private LoggerFile() { }
+
+            public static LoggerFile GetInstance()
+            {
+                if (instance == null)
+                    instance = new LoggerFile();
+                return instance;
+            }
+
+            public void WriteLog(string message)
+            {
+                string entry = "[LOG " + DateTime.Now.ToString("HH:mm:ss") + "] " + message;
+                Console.WriteLine(entry);
+                File.AppendAllText(logFile, entry + "\n");
+            }
+        }
     }
-}
+
+
