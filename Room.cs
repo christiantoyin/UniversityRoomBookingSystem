@@ -35,15 +35,15 @@ namespace UniversityRoomBookingSystem
             get { return roomId; }
             set
             {
-               if (string.IsNullOrEmpty(value))
+                if (string.IsNullOrEmpty(value))
                 {
                     throw new ArgumentException("Room ID cannot be empty.");
                 }
                 roomId = value;
             }
-    
+
         }
-         
+
         public int Capacity
         {
             get { return capacity; }
@@ -59,7 +59,7 @@ namespace UniversityRoomBookingSystem
 
         public List<string> AvailableEquipment
         {
-            get { return new List<string>(availableEquipment);  }
+            get { return new List<string>(availableEquipment); }
             set
             {
                 availableEquipment = new List<string>();
@@ -91,7 +91,7 @@ namespace UniversityRoomBookingSystem
         /// <summary>
         /// Creates a new room and check all the details
         /// </summary>
-      
+
         public Room(string roomName, string roomId, int capacity, List<string> availableEquipment)
         {
             RoomName = roomName;
@@ -99,7 +99,7 @@ namespace UniversityRoomBookingSystem
             Capacity = capacity;
             AvailableEquipment = availableEquipment;
         }
-      
+
         /// <summary> 
         /// Now to check if the room has enough space and the rigt details or equipment for a booking
         /// </summary>
@@ -140,7 +140,7 @@ namespace UniversityRoomBookingSystem
             return true;
 
         }
-        }
+    }
 
     /// <summary>
     /// Computerlab checks the room capacity and the available PC's
@@ -148,7 +148,7 @@ namespace UniversityRoomBookingSystem
 
     public class ComputerLab : Room
     {
-        private int pcNumber; 
+        private int pcNumber;
 
         public int PcNumber
         {
@@ -162,12 +162,12 @@ namespace UniversityRoomBookingSystem
                 pcNumber = value;
             }
         }
-    
-       public ComputerLab() : base()
+
+        public ComputerLab() : base()
         {
         }
 
-        public ComputerLab(string roomName, string roomId, int capacity, List<string> availableEquipment, int pcNumber) : base(roomName,roomId, capacity, availableEquipment)
+        public ComputerLab(string roomName, string roomId, int capacity, List<string> availableEquipment, int pcNumber) : base(roomName, roomId, capacity, availableEquipment)
         {
             PcNumber = pcNumber;
         }
@@ -212,7 +212,7 @@ namespace UniversityRoomBookingSystem
     /// <summary>
     /// ClassRoom checks capacity and equipment for a session
     /// </summary>
-     
+
     public class ClassRoom : Room
     {
         public ClassRoom() : base()

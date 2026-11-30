@@ -61,6 +61,7 @@
   <ItemGroup>
     <Compile Include="Booking.cs" />
     <Compile Include="Exceptions.cs" />
+    <Compile Include="IFileStorage.cs" />
     <Compile Include="JsonFileStorage.cs" />
     <Compile Include="LoggerFile.cs" />
     <Compile Include="Program.cs" />
