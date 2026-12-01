@@ -28,7 +28,7 @@ namespace UniversityRoomBookingSystem
             set
             {
                 if (string.IsNullOrWhiteSpace(value))
-                    throw new ArgumentException("Booking cannot be empty.");
+                    throw new ArgumentException("Booking ID cannot be empty.");
                 bookingId = value;
             }
         }
@@ -38,7 +38,7 @@ namespace UniversityRoomBookingSystem
             set
             {
                 if (string.IsNullOrWhiteSpace(value))
-                    throw new ArgumentException("Room ID cannot be empty.  Thank you.");
+                    throw new ArgumentException("Room ID cannot be empty.");
                 roomId = value;
 
             }
@@ -80,7 +80,7 @@ namespace UniversityRoomBookingSystem
             {
                 if (value < TimeSpan.Zero || value >= TimeSpan.FromHours(24))
                 {
-                    throw new ArgumentOutOfRangeException("Starttime", "Start time must be between 00:00 and 23:59.");
+                    throw new ArgumentOutOfRangeException(nameof(StartTime), "Start time must be between 00:00 and 23:59.");
                 }
                 if (hasEndTime && value >= endTime)
                 {
@@ -102,7 +102,7 @@ namespace UniversityRoomBookingSystem
             {
                 if (value < TimeSpan.Zero || value >= TimeSpan.FromHours(24))
                 {
-                    throw new ArgumentOutOfRangeException("Endtime", "End time must be between 00:00 and 23:59.");
+                    throw new ArgumentOutOfRangeException(nameof(EndTime), "End time must be between 00:00 and 23:59.");
                 }
                 if (hasStartTime && value <= startTime)
                 {
@@ -163,7 +163,7 @@ namespace UniversityRoomBookingSystem
             RequiredEquipment = requiredEquipment;
         }
         /// <summary>
-        /// This will check if the booking clashes with another booking either in the same room, or on the same time and date.
+        /// This  checks whether this booking clashes with another booking.
         /// </summary>        
 
         public bool IsOverlapping(Booking other)

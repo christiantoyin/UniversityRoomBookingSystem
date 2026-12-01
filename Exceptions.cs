@@ -13,6 +13,7 @@ namespace UniversityRoomBookingSystem
     {
         public BookingOverlapException() { }
         public BookingOverlapException(string message) : base(message) { }
+        public BookingOverlapException(string message, Exception innerException) : base(message, innerException) { }
     }
 
     /// <summary>
@@ -22,6 +23,7 @@ namespace UniversityRoomBookingSystem
     {
         public RoomUnavailableException() { }
         public RoomUnavailableException(string message) : base(message) { }
+        public RoomUnavailableException(string message, Exception innerException) : base(message, innerException) { }
     }
 
     /// <summary>
@@ -31,6 +33,7 @@ namespace UniversityRoomBookingSystem
     {
         public InvalidRoomTypeException() { }
         public InvalidRoomTypeException(string message) : base(message) { }
+        public InvalidRoomTypeException(string message, Exception innerException) : base(message, innerException) { }
     }
 
 

@@ -24,7 +24,7 @@ namespace UniversityRoomBookingSystem
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    throw new ArgumentException("Room name cannot be empty please.");
+                    throw new ArgumentException("Room name cannot be empty.");
                 }
                 roomName = value;
             }
@@ -101,7 +101,7 @@ namespace UniversityRoomBookingSystem
         }
 
         /// <summary> 
-        /// Now to check if the room has enough space and the rigt details or equipment for a booking
+        /// Now to check if the room has enough space and the right details or equipment for a booking.
         /// </summary>
 
         public virtual bool IsSuitable(Booking booking)
