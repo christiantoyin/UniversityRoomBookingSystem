@@ -27,7 +27,7 @@ namespace UniversityRoomBookingSystem
             get { return bookingId; }
             set
             {
-                if (string.IsNullOrEmpty(value))
+                if (string.IsNullOrWhiteSpace(value))
                     throw new ArgumentException("Booking cannot be empty.");
                 bookingId = value;
             }
@@ -37,7 +37,7 @@ namespace UniversityRoomBookingSystem
             get { return roomId; }
             set
             {
-                if (string.IsNullOrEmpty(value))
+                if (string.IsNullOrWhiteSpace(value))
                     throw new ArgumentException("Room ID cannot be empty.  Thank you.");
                 roomId = value;
 
@@ -48,7 +48,7 @@ namespace UniversityRoomBookingSystem
             get { return moduleName; }
             set
             {
-                if (string.IsNullOrEmpty(value))
+                if (string.IsNullOrWhiteSpace(value))
                 {
                     throw new ArgumentException("Module cannot be empty. Is it be CET2001, or CET2007? ");
                 }
@@ -78,10 +78,14 @@ namespace UniversityRoomBookingSystem
             get { return startTime; }
             set
             {
+                if (value < TimeSpan.Zero || value >= TimeSpan.FromHours(24))
+                {
+                    throw new ArgumentOutOfRangeException("Starttime", "Start time must be between 00:00 and 23:59.");
+                }
                 if (hasEndTime && value >= endTime)
                 {
                     string name = "session";
-                    if (!string.IsNullOrEmpty(moduleName))
+                    if (!string.IsNullOrWhiteSpace(moduleName))
                     {
                         name = moduleName;
                     }
@@ -96,10 +100,14 @@ namespace UniversityRoomBookingSystem
             get { return endTime; }
             set
             {
+                if (value < TimeSpan.Zero || value >= TimeSpan.FromHours(24))
+                {
+                    throw new ArgumentOutOfRangeException("Endtime", "End time must be between 00:00 and 23:59.");
+                }
                 if (hasStartTime && value <= startTime)
                 {
                     string name = "session";
-                    if (!string.IsNullOrEmpty(moduleName))
+                    if (!string.IsNullOrWhiteSpace(moduleName))
                     {
                         name = moduleName;
                     }
@@ -120,7 +128,7 @@ namespace UniversityRoomBookingSystem
                 {
                     foreach (string item in value)
                     {
-                        if (!string.IsNullOrEmpty(item))
+                        if (!string.IsNullOrWhiteSpace(item))
                         {
                             requiredEquipment.Add(item);
                         }

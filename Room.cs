@@ -22,7 +22,7 @@ namespace UniversityRoomBookingSystem
             get { return roomName; }
             set
             {
-                if (string.IsNullOrEmpty(value))
+                if (string.IsNullOrWhiteSpace(value))
                 {
                     throw new ArgumentException("Room name cannot be empty please.");
                 }
@@ -35,7 +35,7 @@ namespace UniversityRoomBookingSystem
             get { return roomId; }
             set
             {
-                if (string.IsNullOrEmpty(value))
+                if (string.IsNullOrWhiteSpace(value))
                 {
                     throw new ArgumentException("Room ID cannot be empty.");
                 }
@@ -67,9 +67,9 @@ namespace UniversityRoomBookingSystem
                 {
                     foreach (string item in value)
                     {
-                        if (!string.IsNullOrEmpty(item))
+                        if (!string.IsNullOrWhiteSpace(item))
                         {
-                            availableEquipment.Add(item);
+                            availableEquipment.Add(item.Trim());
                         }
                     }
                 }
@@ -123,7 +123,7 @@ namespace UniversityRoomBookingSystem
                     bool found = false;
                     foreach (string available in availableEquipment)
                     {
-                        if (available.ToLower() == needed.ToLower())
+                        if (available.Trim().ToLower() == needed.Trim().ToLower())
                         {
                             found = true;
                             break;
