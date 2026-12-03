@@ -16,7 +16,7 @@ namespace UniversityRoomBookingSystem
         private IFileStorage storage;
 
         /// <summary>
-        /// Initializes the university booking system and loads saved rooms and bookings from storage.
+        /// Saves the university booking system and loads saved rooms and bookings from storage.
         /// </summary>
         public UniversitySystem(IFileStorage storage)
         {
@@ -34,7 +34,7 @@ namespace UniversityRoomBookingSystem
         }
 
         /// <summary>
-        /// Returns a copy of all rooms currently registered in the system.
+        /// Returns a copy of all the rooms currently registered in the system.
         /// </summary>
         public List<Room> GetAllRooms()
         {
@@ -42,7 +42,7 @@ namespace UniversityRoomBookingSystem
         }
 
         /// <summary>
-        /// Returns a copy of all confirmed bookings currently in the system.
+        /// Returns a copy of all the bookings currently in the system.
         /// </summary>
         public List<Booking> GetAllBookings()
         {
@@ -108,7 +108,7 @@ namespace UniversityRoomBookingSystem
         }
 
         /// <summary>
-        /// Finds all rooms that are suitable for the requested booking and have no overlapping bookings.
+        /// Finds all rooms that are suitable for the requested booking.
         /// </summary>
         public List<Room> FindSuitableRooms(Booking request)
         {
@@ -188,7 +188,7 @@ namespace UniversityRoomBookingSystem
             catch (Exception)
             {
                 bookingList.Remove(booking);
-                return false;
+                throw;
             }
         }
 

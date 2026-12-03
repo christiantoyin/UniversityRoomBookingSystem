@@ -58,7 +58,7 @@ namespace UniversityRoomBookingSystem
             catch (Exception ex)
             {
                 LoggerFile.GetInstance().WriteLog("Error saving JSON files: " + ex.Message);
-                Console.WriteLine("Error: Could not save data to JSON files.");
+                throw;
             }
         }
 
