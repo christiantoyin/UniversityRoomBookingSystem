@@ -63,6 +63,15 @@ namespace UniversityRoomBookingSystem
             {
                 throw new ArgumentException("Room ID cannot be empty.");
             }
+            if (string.IsNullOrWhiteSpace(newRoom.RoomName))
+            {
+                throw new ArgumentException("Room name cannot be empty.");
+            }
+
+            if (newRoom.Capacity <= 0)
+            {
+                throw new ArgumentException("Room capacity must be greater than zero.");
+            }
 
             if (FindRoomByExactId(newRoom.RoomId) != null)
             {
@@ -114,7 +123,7 @@ namespace UniversityRoomBookingSystem
         {
             if (request == null)
             {
-                throw new ArgumentNullException("request", "Booking request cannot be null.");
+                throw new ArgumentNullException("request", "Booking request cannot be empty.");
             }
 
             List<Room> suitableRooms = new List<Room>();
@@ -148,12 +157,22 @@ namespace UniversityRoomBookingSystem
         {
             if (booking == null)
             {
-                throw new ArgumentNullException("booking", "Booking cannot be null.");
+                throw new ArgumentNullException("booking", "Booking cannot be empty.");
             }
 
             if (string.IsNullOrWhiteSpace(booking.BookingId))
             {
                 throw new ArgumentException("Booking ID cannot be empty.");
+            }
+
+            if (string.IsNullOrWhiteSpace(booking.ModuleName))
+            {
+                throw new ArgumentException("Module name cannot be empty.");
+            }
+
+            if (booking.StudentCount <= 0)
+            {
+                throw new ArgumentException("The amount of students must be greater than zero.");
             }
 
             if (BookingExists(booking.BookingId))
@@ -169,7 +188,7 @@ namespace UniversityRoomBookingSystem
 
             if (!targetRoom.IsSuitable(booking))
             {
-                throw new RoomUnavailableException("Room " + targetRoom.RoomId + " is not suitable for this booking's capacity, equipment, or PC requirements.");
+                throw new RoomUnavailableException("Room " + targetRoom.RoomId + " is not suitable for this booking's capacity.");
             }
 
             if (HasBookingOverlap(booking))
@@ -212,7 +231,7 @@ namespace UniversityRoomBookingSystem
                 }
             }
 
-            LoggerFile.GetInstance().WriteLog("Sorted rooms by capacity (ascending).");
+            LoggerFile.GetInstance().WriteLog("Sorted rooms by capacity.");
         }
 
         private Room FindRoomByExactId(string roomId)
@@ -222,11 +241,11 @@ namespace UniversityRoomBookingSystem
                 return null;
             }
 
-            string cleanId = roomId.Trim().ToLower();
+            string cleanId = roomId.ToLower();
 
             foreach (Room r in roomList)
             {
-                if (r.RoomId.Trim().ToLower() == cleanId)
+                if (r.RoomId.ToLower() == cleanId)
                 {
                     return r;
                 }
@@ -242,11 +261,11 @@ namespace UniversityRoomBookingSystem
                 return false;
             }
 
-            string cleanId = bookingId.Trim().ToLower();
+            string cleanId = bookingId.ToLower();
 
             foreach (Booking b in bookingList)
             {
-                if (b.BookingId.Trim().ToLower() == cleanId)
+                if (b.BookingId.ToLower() == cleanId)
                 {
                     return true;
                 }
