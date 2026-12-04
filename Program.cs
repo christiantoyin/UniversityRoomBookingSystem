@@ -158,8 +158,8 @@ namespace UniversityRoomBookingSystem
             DisplayRooms(system);
             Console.WriteLine("\n(Type 0 at any prompt to cancel)\n");
 
-            string bId = GetText("Booking ID: ");
-            if (bId == null) return;
+            string bookingId = GetText("Booking ID: ");
+            if (bookingId == null) return;
 
             string roomId = GetText("Room ID: ");
             if (roomId == null) return;
@@ -167,12 +167,12 @@ namespace UniversityRoomBookingSystem
             string module = GetText("Module Name: ");
             if (module == null) return;
 
-            int stu = GetNumber("Number of Students: ");
-            if (stu == -1) return;
+            int student = GetNumber("Number of Students: ");
+            if (student == -1) return;
 
-            string dateInput = GetText("Date (yyyy-MM-dd): ");
-            if (dateInput == null) return;
-            DateTime date = DateTime.Parse(dateInput);
+            string date = GetText("Date (yyyy-MM-dd): ");
+            if (date == null) return;
+            DateTime time = DateTime.Parse(date);
 
             string starttime = GetText("Start Time (HH:mm): ");
             if (starttime == null) return;
@@ -182,7 +182,7 @@ namespace UniversityRoomBookingSystem
             if (endtime == null) return;
             TimeSpan end = TimeSpan.Parse(endtime);
 
-            Booking booking = new Booking(bId, roomId, module, stu, date, start, end, new List<string>());
+            Booking booking = new Booking(bookingId, roomId, module, student, time, start, end, new List<string>());
             Console.WriteLine(system.MakeBooking(booking) ? "\nBooking confirmed!" : "\nBooking failed.");
         }
     }
