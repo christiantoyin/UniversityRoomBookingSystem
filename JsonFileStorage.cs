@@ -183,7 +183,7 @@ namespace UniversityRoomBookingSystem
             {
                 return null;
             }
-            
+
             foreach (Room r in rooms)
             {
                 if (r.RoomId.ToLower() == roomId.ToLower())

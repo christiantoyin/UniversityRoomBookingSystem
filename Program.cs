@@ -182,7 +182,7 @@ namespace UniversityRoomBookingSystem
             if (endtime == null) return;
             TimeSpan end = TimeSpan.Parse(endtime);
 
-            Booking booking = new Booking(bId, rId, mod, stu, date, start, end, new List<string>());
+            Booking booking = new Booking(bId, roomId, module, stu, date, start, end, new List<string>());
             Console.WriteLine(system.MakeBooking(booking) ? "\nBooking confirmed!" : "\nBooking failed.");
         }
     }

@@ -15,18 +15,21 @@ namespace UniversityRoomBookingSystem
         {
             if (roomType == "ClassRoom")
             {
+                Room room = new ClassRoom(roomName, roomId, capacity, availableEquipment);
                 LoggerFile.GetInstance().WriteLog("Created ClassRoom: " + roomId + " (" + roomName + ")");
-                return new ClassRoom(roomName, roomId, capacity, availableEquipment);
+                return room;
             }
             else if (roomType == "ComputerLab")
             {
+                Room room = new ComputerLab(roomName, roomId, capacity, availableEquipment, pcNumber);
                 LoggerFile.GetInstance().WriteLog("Created ComputerLab: " + roomId + " (" + roomName + ")");
-                return new ComputerLab(roomName, roomId, capacity, availableEquipment, pcNumber);
+                return room;
             }
             else if (roomType == "LectureTheatre")
             {
+                Room room = new LectureTheatre(roomName, roomId, capacity, availableEquipment);
                 LoggerFile.GetInstance().WriteLog("Created LectureTheatre: " + roomId + " (" + roomName + ")");
-                return new LectureTheatre(roomName, roomId, capacity, availableEquipment);
+                return room;
             }
             else
             {
@@ -36,3 +39,4 @@ namespace UniversityRoomBookingSystem
         }
     }
 }
+

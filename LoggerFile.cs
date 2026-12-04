@@ -27,7 +27,7 @@ namespace UniversityRoomBookingSystem
         public void WriteLog(string message)
         {
             string entry = "[LOG " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "] " + message;
-           
+
             try
             {
                 File.AppendAllText(logFile, entry + "\n");
