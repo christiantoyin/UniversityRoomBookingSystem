@@ -50,7 +50,7 @@ namespace UniversityRoomBookingSystem
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    throw new ArgumentException("Module cannot be empty. Is it be CET2001, or CET2007? ");
+                    throw new ArgumentException("Module cannot be empty.");
                 }
                 moduleName = value;
             }
@@ -62,7 +62,7 @@ namespace UniversityRoomBookingSystem
             set
             {
                 if (value <= 0)
-                    throw new ArgumentException("Based on Randa's teaching you cannot write 0 or anything less. Thank you.");
+                    throw new ArgumentException("Student count must be greater than 0. Thank you.");
                 studentCount = value;
             }
         }

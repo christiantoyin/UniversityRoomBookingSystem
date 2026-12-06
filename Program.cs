@@ -161,7 +161,7 @@ namespace UniversityRoomBookingSystem
             string bookingId = GetText("Booking ID: ");
             if (bookingId == null) return;
 
-            string roomId = GetText("Room ID: ");
+            string roomId = GetText("Room ID:");
             if (roomId == null) return;
 
             string module = GetText("Module Name: ");
@@ -183,7 +183,14 @@ namespace UniversityRoomBookingSystem
             TimeSpan end = TimeSpan.Parse(endtime);
 
             Booking booking = new Booking(bookingId, roomId, module, student, time, start, end, new List<string>());
-            Console.WriteLine(system.MakeBooking(booking) ? "\nBooking confirmed!" : "\nBooking failed.");
+            if (system.MakeBooking(booking))
+            {
+                Console.WriteLine("\nBooking added successfully.");
+            }
+            else
+            {
+                Console.WriteLine("\nFailed to add booking. Please check the details and try again.");
+            }
         }
     }
 }
