@@ -1,4 +1,5 @@
 <Solution>
   <Folder Name="/Solution Items/" />
+  <Project Path="../UniversityRoomBookingTests/UniversityRoomBookingTests.csproj" Id="512c0717-7422-4835-88f7-24064b45adf1" />
   <Project Path="UniversityRoomBookingSystem.csproj" Id="3ac06134-dee5-4d90-a5bd-cf6b5b913906" />
 </Solution>

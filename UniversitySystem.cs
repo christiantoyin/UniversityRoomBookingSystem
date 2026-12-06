@@ -274,11 +274,11 @@ namespace UniversityRoomBookingSystem
             return false;
         }
 
-        private bool HasBookingOverlap(Booking candidate)
+        private bool HasBookingOverlap(Booking student)
         {
             foreach (Booking existing in bookingList)
             {
-                if (existing.IsOverlapping(candidate))
+                if (existing.IsOverlapping(student))
                 {
                     return true;
                 }
